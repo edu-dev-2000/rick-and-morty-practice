@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segundo parcial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="shadow">
+        <div class="container-logo">
+            <img src="assets/logo.png" alt="">
+        </div>
+        <div>
+            <button id="btn-dark-mode">Dark mode</button>
+        </div>
+    </header>
+
+    <section class="main-container">
+        <p>Active Theory Team</p>
+        <h1>Rick and Morty</h1>
+        <span>Television & Film / Nominee</span>
+    </section>
+    <section id="personajes">
+    </section>
+
+</body>
+
+<script>
+    let info_pages = null
+
+    function renderLoader() {
+        const contenedor = document.getElementById('personajes')
+        const loader = document.createElement('div')
+        loader.setAttribute('id', 'loader')
+        loader.appendChild(document.createTextNode('Cargando...'))
+        contenedor.appendChild(loader)
+    }
+
+    function hiddenLoader() {
+        const contenedor = document.getElementById('personajes')
+        const loader = document.getElementById('loader')
+        contenedor.removeChild(loader)
+    }
+
+
+    async function obtener_personajes(page = 1) {
+        const url = `https://rickandmortyapi.com/api/character?page=${page}`;
+        renderLoader()
+        const response = await fetch(url)
+            .then(res => res.json())
+            .catch(err => console.log(err));
+        const personajes = response.results;
+        info_pages = response?.info
+        const contenedor = document.getElementById('personajes')
+        personajes.forEach((element) => {
+            const contenedor_personaje = document.createElement('div');
+            const img = document.createElement('img');
+            img.src = element.image
+            contenedor_personaje.appendChild(img)
+            contenedor.appendChild(contenedor_personaje)
+        });
+        hiddenLoader()
+    }
+
+    obtener_personajes();
+    const darkModeButton = document.getElementById('btn-dark-mode');
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+    }
+    darkModeButton.addEventListener('click', toggleDarkMode)
+</script>
+
+</html>
